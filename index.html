@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ตอบรับประชุมพันธกิจการแพทย์</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Kanit&display=swap');
+    body{
+      font-family: 'Kanit', sans-serif;
+      font-size: 1.4rem;
+      background: url(https://media.istockphoto.com/id/153783761/photo/sunlight.jpg?b=1&s=612x612&w=0&k=20&c=nBCjmwCJvvog-I8bfk6Kx_pYrZGobctSgcydeFp8CrA=);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+    }
+    h3, h5, label {
+      font-weight: bold;
+      color: #004225;
+      text-shadow: 1px 1px 2px white;
+    }
+    .form-select, input, select, textarea {
+      font-size: 1.4rem;
+    }
+    #loadingScreen {
+      position: fixed; width: 100%; height: 100%; top: 0; left: 0; background: rgba(255,255,255,0.9);
+      z-index: 9999; display: flex; justify-content: center; align-items: center; flex-direction: column;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="loadingScreen">
+    <div class="spinner-border text-success" role="status" style="width: 3rem; height: 3rem;"></div>
+    <h3 class="mt-3">กำลังโหลดข้อมูล...</h3>
+  </div>
+
+<div class="container">
+    <div class="row py-3">
+      <div class="col-lg-5 col-md-12 mx-auto">
+          
+          <div class="form-group mb-3 text-center">
+            <img src="https://tain6666.github.io/bch.github.io/pic/mmc2025-2.png" class="logo mb-3" width="150" height="150">
+            <h3 class="mt-2">แบบตอบรับ</h3>
+            <h3 class="mt-2" id="head1"></h3>
+            <h5 id="head3"></h5>
+            <h5 id="head4"></h5>
+            <h5 id="head5"></h5>
+            <h4 style="color:red" id="head6"></h4>
+          </div>
+
+          <div class="d-grid gap-2">
+            <a href="#" class="btn btn-warning btn-lg" target="_blank" id="b1"></a>
+          </div>
+          <br>
+
+          <form id="myForm" onsubmit="submitForm(event)">
+              
+              <div class="col-md-12 mb-2">
+                <label><i class="fa-solid fa-user"></i> Name-Surname</label>
+                <input type="text" class="form-control form-control-lg text-primary" id="name" placeholder="กรอกชื่อ-สกุลเป็นภาษาอังกฤษ" required>
+              </div>
+
+              <div class="col-md-12 mb-3 p-3" style="background: rgba(255,255,255,0.6); border-radius: 10px;">
+                <label class="mb-2"><i class="fa-solid fa-heart"></i> ตอบรับเข้าร่วมประชุม </label><br>
+                <div class="form-check mx-2">
+                  <input type="radio" class="form-check-input" id="gender1" name="gender" value="เข้าร่วมได้" onchange="toggleForm(this.value)" required>
+                  <label class="form-check-label me-2" for="gender1">เข้าร่วมได้ (Attend)</label>
+                </div>
+                <div class="form-check mx-2">
+                  <input type="radio" class="form-check-input" id="gender2" name="gender" value="ไม่สามารถเข้าร่วมได้" onchange="toggleForm(this.value)" required>
+                  <label class="form-check-label me-2" for="gender2">ไม่สามารถเข้าร่วมได้ (Cannot attend)</label>
+                </div>
+              </div>
+
+              <div id="restOfForm" style="display: none;">
+                
+                  <div class="col-md-12 mb-2">
+                    <label><i class="fa-solid fa-briefcase"></i> Job title</label>
+                    <input type="text" class="form-control form-control-lg text-primary" id="job" placeholder="กรอกตำแหน่งเป็นภาษาอังกฤษ">
+                  </div>
+                  <div class="col-md-12 mb-2">
+                    <label><i class="fa-solid fa-sitemap"></i> Department</label>
+                    <input type="text" class="form-control form-control-lg text-primary" id="dep" placeholder="กรอกแผนกเป็นภาษาอังกฤษ">
+                  </div>
+                  <div class="col-md-12 mb-2">
+                    <label><i class="fas fa-hospital"></i> หน่วยงาน</label>
+                    <select class="form-select form-select-lg text-primary" id="type2">
+                      <option value="" selected>เลือก...</option>
+                    </select>
+                  </div>
+                  <div class="col-md-12 mb-2">
+                    <label><i class="fa-solid fa-envelope"></i> Email</label>
+                    <input type="email" class="form-control form-control-lg text-primary" id="em">
+                  </div>
+                  <div class="col-md-12 mb-2">
+                    <label><i class="fa-solid fa-mobile-screen-button"></i> Mobile</label>
+                    <input type="text" class="form-control form-control-lg text-primary" id="tel" placeholder="ระบุเบอร์โทร 08xxxxxxx">
+                  </div>
+                  <div class="col-md-12 mb-2">
+                    <label><i class="fa-solid fa-passport"></i> Passport No.</label>
+                    <input type="text" class="form-control form-control-lg text-primary" id="pass">
+                  </div>
+                  
+                  <div class="col-md-12 mb-2 p-2" style="background: rgba(255,255,255,0.5); border-radius: 8px;">
+                    <label><i class="fa-solid fa-bed"></i> Room Type</label>
+                    <select class="form-select form-select-lg text-primary" id="room" onchange="toggleRoommate(this.value)">
+                      <option value="">เลือกประเภทห้องพัก...</option>
+                      <option value="Single use(1 King bed)">Single use (1 King bed)</option>
+                      <option value="Twin use(1 King bed)">Twin use (1 King bed)</option>
+                      <option value="Twin use(2 Twin beds)">Twin use (2 Twin beds)</option>
+                      <option value="Twin use(2 Queen beds)">Twin use (2 Queen beds)</option>
+                    </select>
+                  </div>
+                  <div class="col-md-12 mb-2" id="roommateDiv" style="display: none;">
+                    <label><i class="fa-solid fa-user-group"></i> ชื่อผู้พักร่วม (Roommate Name)</label>
+                    <input type="text" class="form-control form-control-lg text-primary" id="roommate" placeholder="กรอกชื่อผู้พักร่วม">
+                  </div>
+
+                  <div class="col-md-12 mb-2 p-2" style="background: rgba(255,255,255,0.5); border-radius: 8px;">
+                    <label><i class="fa-solid fa-bus"></i> City Tour Selection</label>
+                    <select class="form-select form-select-lg text-primary" id="citytour">
+                      <option value="">เลือก City Tour...</option>
+                      <option value="City tour 1 : Missionaries’ Footsteps">City tour 1 : Missionaries’ Footsteps</option>
+                      <option value="City tour 2 : Chime Museum">City tour 2 : Chime Museum</option>
+                    </select>
+                    <small class="text-dark">
+                      *Tour 1: Sin-Lau Hosp., Maxwell Memorial Church, Tainan Theological Seminary<br>
+                      *Tour 2: The British Museum Exhibition (The Kings of Egypt-Pharaohs)
+                    </small>
+                  </div>
+
+                  <div class="col-md-12 mb-2">
+                    <label><i class="fa-solid fa-utensils"></i> Special Dietary</label>
+                    <input type="text" class="form-control form-control-lg text-primary" id="food" placeholder="อาหารพิเศษ / แพ้อาหาร">
+                  </div>
+                  <div class="col-md-12 mb-2">
+                    <label><i class="fa-solid fa-file-pen"></i> Note</label>
+                    <textarea class="form-control form-control-lg text-primary" id="note" placeholder="หมายเหตุ"></textarea>
+                  </div>
+                  <div class="col-md-12 mb-2">
+                    <label><i class="fa-solid fa-passport"></i> ภาพ Passport (ถ้ามี)</label>
+                    <input type="file" class="form-control form-control-lg" id="myPic">
+                  </div>
+              </div>
+
+              <div class="col-md-12 mt-4">
+                <button type="submit" class="btn btn-success btn-lg col-12" id="btn1"><i class="fa-solid fa-floppy-disk"></i> บันทึกข้อมูล</button>
+                <button class="btn btn-success btn-lg col-12" type="button" id="btn2" style="display:none" disabled>
+                  <span class="spinner-border spinner-border" role="status" aria-hidden="true"></span> กำลังบันทึก...
+                </button>
+              </div>
+          </form>
+
+        <br>
+        <div class="col-12 mx-auto">
+          <div class="mb-2 p-2 text-center bg-info rounded">
+            <h6 id="foot1"></h6>
+            <a href="#" id="line1" target="_blank"><i class="fa-brands fa-line fa-3x text-success"></i></a>
+            <a href="#" id="tel1" target="_blank"><i class="fa-solid fa-phone fa-3x text-success"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+</div>
+
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+  // *** ใส่ WEB APP URL ที่ได้จาก GOOGLE APPS SCRIPT ตรงนี้ ***
+  const GAS_URL = "https://script.google.com/macros/s/AKfycbxr-mwWGn1qmOCRm-JzCvsnr8hq_SA5j4Djz2R5k1bw-b_KHPss6pIQtWsPWaT3uDjp/exec"; 
+
+  // เมื่อโหลดหน้าเว็บ ให้ดึงข้อมูล Setting และ Dropdown จาก Apps Script
+  window.onload = function() {
+    fetch(GAS_URL, {
+      method: "POST",
+      body: JSON.stringify({action: "getSettings"})
+    })
+    .then(response => response.json())
+    .then(res => {
+      if(res.status === "success") {
+        let d = res.data;
+        document.getElementById("head1").innerText = d.head1;
+        document.getElementById("head3").innerText = d.head3;
+        document.getElementById("head4").innerText = d.head4;
+        document.getElementById("head5").innerText = d.head5;
+        document.getElementById("head6").innerText = d.head6;
+        document.getElementById("foot1").innerText = d.foot1;
+        document.getElementById("b1").innerText = d.btnText;
+        document.getElementById("b1").href = d.btnLink;
+        document.getElementById("line1").href = d.line1;
+        document.getElementById("tel1").href = "tel:+" + d.tel1;
+
+        let list2 = document.getElementById('type2');
+        d.dropdown.forEach(item => {
+          let option = document.createElement("option");
+          option.value = item;
+          option.text = item;
+          list2.appendChild(option);
+        });
+
+        document.getElementById('loadingScreen').style.display = 'none';
+      }
+    })
+    .catch(err => {
+      console.error(err);
+      Swal.fire('ข้อผิดพลาด', 'ไม่สามารถเชื่อมต่อระบบได้ กรุณารีเฟรชหน้าเว็บ', 'error');
+    });
+  }
+
+  // ปิด/เปิด ฟอร์มส่วนที่เหลือ หากเลือก "ไม่สามารถเข้าร่วมได้"
+  function toggleForm(val) {
+    let restOfForm = document.getElementById('restOfForm');
+    let reqFields = ['job', 'tel']; // ไอดีของฟิลด์ที่บังคับกรอกถ้ามา
+    
+    if (val === "เข้าร่วมได้") {
+      restOfForm.style.display = "block";
+      reqFields.forEach(id => document.getElementById(id).required = true);
+    } else {
+      restOfForm.style.display = "none";
+      reqFields.forEach(id => document.getElementById(id).required = false);
+    }
+  }
+
+  // ปิด/เปิด ช่องชื่อผู้พักร่วม หากเลือก Twin
+  function toggleRoommate(val) {
+    let roommateDiv = document.getElementById('roommateDiv');
+    let roommateInput = document.getElementById('roommate');
+    if (val.includes("Twin")) {
+      roommateDiv.style.display = "block";
+      roommateInput.required = true;
+    } else {
+      roommateDiv.style.display = "none";
+      roommateInput.required = false;
+      roommateInput.value = "";
+    }
+  }
+
+  // แปลงไฟล์เป็น Base64
+  function getBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = error => reject(error);
+    });
+  }
+
+  // ส่งข้อมูลฟอร์ม
+  async function submitForm(e) {
+    e.preventDefault();
+    
+    document.getElementById('btn1').style.display = "none";
+    document.getElementById('btn2').style.display = "block";
+
+    let genderValue = document.querySelector('input[name="gender"]:checked').value;
+    
+    // ข้อมูลพื้นฐาน
+    let payloadData = {
+      name: document.getElementById('name').value,
+      gender: genderValue
+    };
+
+    // ดึงข้อมูลอื่นเพิ่มเฉพาะกรณีเข้าร่วม
+    if (genderValue === "เข้าร่วมได้") {
+      payloadData.job = document.getElementById('job').value;
+      payloadData.dep = document.getElementById('dep').value;
+      payloadData.type2 = document.getElementById('type2').value;
+      payloadData.em = document.getElementById('em').value;
+      payloadData.tel = document.getElementById('tel').value;
+      payloadData.pass = document.getElementById('pass').value;
+      payloadData.room = document.getElementById('room').value;
+      payloadData.roommate = document.getElementById('roommate').value;
+      payloadData.citytour = document.getElementById('citytour').value;
+      payloadData.food = document.getElementById('food').value;
+      payloadData.note = document.getElementById('note').value;
+
+      let fileInput = document.getElementById('myPic');
+      if (fileInput.files.length > 0) {
+        payloadData.myPicBase64 = await getBase64(fileInput.files[0]);
+        payloadData.myPicName = fileInput.files[0].name;
+      }
+    }
+
+    // ส่งคำสั่งผ่าน fetch ไปยัง Apps Script
+    fetch(GAS_URL, {
+      method: "POST",
+      body: JSON.stringify({
+        action: "saveData",
+        data: payloadData
+      })
+    })
+    .then(response => response.json())
+    .then(res => {
+      if(res.status === "success") {
+        document.getElementById('myForm').reset();
+        toggleForm(''); // รีเซ็ตฟอร์มให้หดกลับ
+        
+        Swal.fire({
+          icon: 'success',
+          title: 'บันทึกข้อมูลเรียบร้อย',
+          html: `คุณ <b>${res.data[1]}</b><br>สถานะ: ${res.data[2]}`,
+          confirmButtonText: 'ตกลง'
+        });
+      } else {
+        Swal.fire('เกิดข้อผิดพลาด', res.message, 'error');
+      }
+      document.getElementById('btn1').style.display = "block";
+      document.getElementById('btn2').style.display = "none";
+    })
+    .catch(err => {
+      Swal.fire('ข้อผิดพลาดเครือข่าย', 'โปรดลองใหม่อีกครั้ง', 'error');
+      document.getElementById('btn1').style.display = "block";
+      document.getElementById('btn2').style.display = "none";
+    });
+  }
+</script>
+</body>
+</html>
