@@ -178,6 +178,9 @@
   window.onload = function() {
     fetch(GAS_URL, {
       method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8" // <--- เพิ่มบรรทัดนี้
+      },
       body: JSON.stringify({action: "getSettings"})
     })
     .then(response => response.json())
@@ -289,6 +292,9 @@
     // ส่งคำสั่งผ่าน fetch ไปยัง Apps Script
     fetch(GAS_URL, {
       method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8" // <--- เพิ่มบรรทัดนี้
+      },
       body: JSON.stringify({
         action: "saveData",
         data: payloadData
